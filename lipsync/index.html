@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Студия липсинка</title>
-<meta name="claude:search" content="Программа для синхронизации губ двух мультяшных аватаров, женщины и мужчины, со звуком. Можно оживить одну женщину, одного мужчину или обоих сразу: вы загружаете картинки и звуковой файл, программа находит рты, сама определяет по голосу, кто говорит, и двигает губы нужному персонажу. Готовый ролик можно посмотреть и сохранить как видео. Lip sync, говорящие аватары, похоже на HeyGen.">
+<meta name="claude:search" content="Программа для синхронизации губ двух мультяшных аватаров, женщины и мужчины, со звуком. Вы загружаете две картинки и звуковой файл, отмечаете рты, программа сама определяет по голосу, кто говорит, и двигает губы нужному персонажу. Готовый ролик можно посмотреть и сохранить как видео. Lip sync, говорящие аватары, похоже на HeyGen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -47,11 +47,6 @@ button.main{background:var(--accent);border-color:var(--accent);color:#1b1405;fo
 button.main:hover{background:#ffd070}
 button.on{outline:2px solid var(--accent)}
 button:focus-visible,.file:focus-within,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{flex:1;justify-content:center;padding:7px 8px;font-size:13px}
-.seg button.on{background:var(--accent);border-color:var(--accent);color:#1b1405;outline:none}
-.main-file{border-color:var(--accent)}
-[hidden]{display:none!important}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .fname{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .hint{color:var(--muted);font-size:13px;margin:0}
@@ -74,23 +69,13 @@ progress{width:100%;accent-color:var(--accent);height:8px}
 <div class="app">
   <header>
     <h1>Студия липсинка</h1>
-    <p>Загрузите женщину, мужчину или обоих сразу и звук — губы будут двигаться в такт голосу.</p>
+    <p>Загрузите двух персонажей и звук — губы будут двигаться в такт голосу.</p>
   </header>
 
   <div class="side">
     <section class="card">
       <h2><span class="num">1</span>Аватары</h2>
-      <div class="seg" role="group" aria-label="Кто в кадре">
-        <button type="button" id="modeDuo" class="on">Двое</button>
-        <button type="button" id="modeW">Только женщина</button>
-        <button type="button" id="modeM">Только мужчина</button>
-      </div>
-      <div class="row" id="bothRow">
-        <label class="file main-file">Загрузить обоих сразу<input type="file" id="imgBoth" accept="image/*" multiple></label>
-        <button id="swapAv" type="button">Поменять местами</button>
-      </div>
-      <p class="hint" id="bothHint">Выберите сразу две картинки (женщина и мужчина) или одну, где нарисованы оба.</p>
-      <div class="who her" id="cardW">
+      <div class="who her">
         <div class="row"><label class="small" for="nameW">Женщина</label><input type="text" id="nameW" value="Маша"></div>
         <div class="row">
           <label class="file">Загрузить картинку<input type="file" id="imgW" accept="image/*"></label>
@@ -98,7 +83,7 @@ progress{width:100%;accent-color:var(--accent);height:8px}
         </div>
         <span class="fname" id="imgWname">Сейчас стоит пример</span>
       </div>
-      <div class="who him" id="cardM">
+      <div class="who him">
         <div class="row"><label class="small" for="nameM">Мужчина</label><input type="text" id="nameM" value="Борис"></div>
         <div class="row">
           <label class="file">Загрузить картинку<input type="file" id="imgM" accept="image/*"></label>
@@ -106,8 +91,7 @@ progress{width:100%;accent-color:var(--accent);height:8px}
         </div>
         <span class="fname" id="imgMname">Сейчас стоит пример</span>
       </div>
-      <button id="auto" type="button" hidden>Найти рты и глаза автоматически</button>
-      <p class="hint">Если рот лёг неточно, нажмите «Отметить рот» и проведите по сцене от одного уголка рта до другого.</p>
+      <p class="hint">После загрузки нажмите «Отметить рот» и проведите по сцене от одного уголка рта до другого.</p>
       <div class="row">
         <label class="small" for="openAmt">Размах рта</label>
         <input type="range" id="openAmt" min="0.25" max="0.9" step="0.05" value="0.5">
@@ -177,7 +161,7 @@ const HER = "#ff7f93", HIM = "#46c8be";
 
 const S = {
   av: {w: null, m: null},          // {src, W, H, mouth:{x,y,w,h,skin,lips}, opaque}
-  bg: null, open: 0.5, mode: "duo", scene: false,
+  bg: null, open: 0.5,
   audio: null,                     // AudioBuffer для воспроизведения
   feats: null, sep: null,          // признаки общей записи или по одному на голос
   turns: [], tracks: null, dur: 0,
@@ -185,7 +169,6 @@ const S = {
   marking: null, drag: null, test: 0, recording: false, blob: null, ext: "webm",
   bob: {w: 0, m: 0},
 };
-const active = () => S.mode === "duo" ? ["w", "m"] : [S.mode];
 const say = t => { $("status").textContent = t; };
 const fmt = t => Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0");
 
@@ -337,8 +320,8 @@ function rebuildTracks() {
   for (const who of ["w", "m"]) {
     const F = S.sep ? S.sep[who] : S.feats;
     const mask = new Uint8Array(F.db.length);
-    if (S.sep && (S.mode === "duo" || S.mode === who)) { for (const [a, b] of segments(F)) mask.fill(1, a, b); }
-    else if (!S.sep) for (const [t0, t1, w] of S.turns) if (S.mode === "duo" ? w === who : S.mode === who) mask.fill(1, Math.floor(t0 * SR / HOP), Math.min(mask.length, Math.floor(t1 * SR / HOP) + 1));
+    if (S.sep) { for (const [a, b] of segments(F)) mask.fill(1, a, b); }
+    else for (const [t0, t1, w] of S.turns) if (w === who) mask.fill(1, Math.floor(t0 * SR / HOP), Math.min(mask.length, Math.floor(t1 * SR / HOP) + 1));
     S.tracks[who] = mouthTrack(F, mask, nframes);
   }
   drawTimeline();
@@ -377,12 +360,12 @@ function loadImage(file) {
   });
 }
 const hex = c => "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
-function setAvatar(who, canvas, mouth, eyes) {
+function setAvatar(who, canvas, mouth) {
   const g = canvas.getContext("2d", {willReadFrequently: true});
   let opaque = true;
   for (const [x, y] of [[1, 1], [canvas.width - 2, 1], [1, canvas.height - 2], [canvas.width - 2, canvas.height - 2]])
     if (g.getImageData(x, y, 1, 1).data[3] < 250) opaque = false;
-  S.av[who] = {src: canvas, W: canvas.width, H: canvas.height, opaque, mouth: null, eyes: eyes || [], blink: 2 + Math.random() * 3};
+  S.av[who] = {src: canvas, W: canvas.width, H: canvas.height, opaque, mouth: null};
   setMouth(who, mouth || {x: canvas.width / 2, y: canvas.height * 0.62, w: canvas.width * 0.16});
 }
 function setMouth(who, m) {
@@ -418,15 +401,6 @@ function setMouth(who, m) {
 /* ---------- сцена ---------- */
 function layout() {
   const W = stage.width, H = stage.height, out = {};
-  if (S.scene && S.mode === "duo") {                              // одна картинка с обоими — во весь кадр
-    const a = S.av.w, k = Math.min(W / a.W, H / a.H), L = {k, x: (W - a.W * k) / 2, y: (H - a.H * k) / 2, w: a.W * k, h: a.H * k};
-    return {w: L, m: {...L}};
-  }
-  if (S.mode !== "duo") {
-    const a = S.av[S.mode], bw = W * 0.8, bh = H * 0.9, k = Math.min(bw / a.W, bh / a.H);
-    out[S.mode] = {k, x: (W - a.W * k) / 2, y: H - a.H * k, w: a.W * k, h: a.H * k};
-    return out;
-  }
   const boxes = W >= H * 1.2 ? {w: [W * 0.04, H * 0.12, W * 0.44, H * 0.88], m: [W * 0.52, H * 0.12, W * 0.44, H * 0.88]}
                              : {w: [W * 0.07, H * 0.04, W * 0.86, H * 0.45], m: [W * 0.07, H * 0.51, W * 0.86, H * 0.45]};
   for (const who of ["w", "m"]) {
@@ -459,30 +433,18 @@ function render(t) {
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, $("bgColor").value); g.addColorStop(1, "#0b0d1c");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
-  const Ls = layout(), f = Math.floor(t * FPS), clock = performance.now() / 1000, shared = S.scene && S.mode === "duo";
-  if (shared) { const a = S.av.w, L = Ls.w; ctx.drawImage(a.src, L.x, L.y, L.w, L.h); }
-  for (const who of active()) {
+  const Ls = layout(), f = Math.floor(t * FPS);
+  for (const who of ["w", "m"]) {
     const a = S.av[who], L = Ls[who];
     let op = 0, wide = 0.8;
     if (S.test > 0) { op = Math.abs(Math.sin(S.test * 7 + (who === "m" ? 1 : 0))); wide = 0.5 + 0.5 * Math.sin(S.test * 2.3); }
     else if (S.tracks && f < S.tracks[who].op.length) { op = S.tracks[who].op[f]; wide = S.tracks[who].wd[f]; }
-    if (!shared) {
-      S.bob[who] = 0.8 * S.bob[who] + 0.2 * op * H * 0.006;
-      // говорящий чуть подпрыгивает, оба слегка «дышат»
-      L.y -= S.bob[who] + (a.opaque ? 0 : Math.sin(clock * 1.5 + (who === "m" ? 2 : 0)) * H * 0.0025);
-      ctx.save();
-      if (a.opaque) { ctx.beginPath(); ctx.roundRect(L.x, L.y, L.w, L.h, Math.min(L.w, L.h) * 0.05); ctx.clip(); }
-      ctx.drawImage(a.src, L.x, L.y, L.w, L.h);
-      ctx.restore();
-    }
-    if (clock > a.blink + 0.13) a.blink = clock + 2 + Math.random() * 4;      // моргание
-    if (clock >= a.blink) for (const e of a.eyes) {
-      const ex = L.x + e.x * L.k, ey = L.y + e.y * L.k, ew = e.w * L.k, eh = e.h * L.k;
-      ctx.save(); ctx.fillStyle = a.mouth.skin; ctx.shadowColor = a.mouth.skin; ctx.shadowBlur = ew * 0.08;
-      ctx.beginPath(); ctx.ellipse(ex, ey, ew * 0.6, eh * 0.62, 0, 0, 7); ctx.fill();
-      ctx.shadowBlur = 0; ctx.strokeStyle = "#3a2a26"; ctx.lineWidth = Math.max(1.5, ew * 0.07); ctx.lineCap = "round";
-      ctx.beginPath(); ctx.ellipse(ex, ey - eh * 0.1, ew * 0.42, eh * 0.22, 0, 0.15, Math.PI - 0.15); ctx.stroke(); ctx.restore();
-    }
+    S.bob[who] = 0.8 * S.bob[who] + 0.2 * op * H * 0.006;
+    L.y -= Math.round(S.bob[who]);
+    ctx.save();
+    if (a.opaque) { ctx.beginPath(); ctx.roundRect(L.x, L.y, L.w, L.h, Math.min(L.w, L.h) * 0.05); ctx.clip(); }
+    ctx.drawImage(a.src, L.x, L.y, L.w, L.h);
+    ctx.restore();
     drawMouth(a.mouth, L, op, wide);
     if (S.marking === who) {                                       // рамка рта во время разметки
       const m = a.mouth;
@@ -499,7 +461,7 @@ function drawTimeline() {
   const W = tl.width, H = tl.height;
   tctx.fillStyle = "#201f29"; tctx.fillRect(0, 0, W, H);
   if (S.dur) {
-    for (let [a, b, w] of S.turns) { if (S.mode !== "duo") w = S.mode; tctx.fillStyle = w === "w" ? HER : HIM; tctx.fillRect(a / S.dur * W, w === "w" ? 5 : H / 2 + 1, Math.max(1, (b - a) / S.dur * W), H / 2 - 6); }
+    for (const [a, b, w] of S.turns) { tctx.fillStyle = w === "w" ? HER : HIM; tctx.fillRect(a / S.dur * W, w === "w" ? 5 : H / 2 + 1, Math.max(1, (b - a) / S.dur * W), H / 2 - 6); }
     tctx.fillStyle = "#fff"; tctx.fillRect(now() / S.dur * W - 1, 0, 2, H);
   }
 }
@@ -572,9 +534,9 @@ async function loadAudio(kind, file) {
     }
     rebuildTracks();
     const sum = w => S.turns.filter(t => t[2] === w).reduce((a, t) => a + t[1] - t[0], 0);
-    say(S.mode === "duo" ? `Готово. ${$("nameW").value} говорит ${Math.round(sum("w"))} с, ${$("nameM").value} — ${Math.round(sum("m"))} с. Нажмите «Играть».` : "Готово. Нажмите «Играть».");
+    say(`Готово. ${$("nameW").value} говорит ${Math.round(sum("w"))} с, ${$("nameM").value} — ${Math.round(sum("m"))} с. Нажмите «Играть».`);
     for (const id of ["play", "record"]) $(id).disabled = false;
-    syncMode();
+    $("flip").disabled = $("swap").disabled = !!S.sep;
   } catch (e) {
     say("Не получилось прочитать звук. Попробуйте файл MP3 или WAV.");
   }
@@ -618,7 +580,6 @@ async function save() {
 }
 
 /* ---------- кнопки ---------- */
-const DEMO_EYES = [{x: 360, y: 400, w: 84, h: 88}, {x: 540, y: 400, w: 84, h: 88}];
 function stagePoint(e) {
   const r = stage.getBoundingClientRect();
   return {x: (e.clientX - r.left) * stage.width / r.width, y: (e.clientY - r.top) * stage.height / r.height};
@@ -643,83 +604,6 @@ stage.addEventListener("pointerup", () => {
   setMarking(who); S.test = 0.01;
   say("Рот отмечен. Если легло неточно, отметьте ещё раз.");
 });
-function syncMode() {
-  $("modeDuo").classList.toggle("on", S.mode === "duo"); $("modeW").classList.toggle("on", S.mode === "w"); $("modeM").classList.toggle("on", S.mode === "m");
-  $("cardW").hidden = S.mode === "m"; $("cardM").hidden = S.mode === "w";
-  $("bothRow").hidden = $("bothHint").hidden = S.mode !== "duo";
-  $("flip").disabled = $("swap").disabled = !S.audio || !!S.sep || S.mode !== "duo";
-  if (S.marking && !active().includes(S.marking)) setMarking(S.marking);
-  if (S.audio) rebuildTracks();
-}
-for (const [id, mode] of [["modeDuo", "duo"], ["modeW", "w"], ["modeM", "m"]]) $(id).onclick = () => { S.mode = mode; syncMode(); };
-
-let sampler = null;
-(async () => {
-  try {
-    const s = window.claude && window.claude.use ? await window.claude.use("sample") : null;
-    const lim = s && await s.limits().catch(() => null);
-    if (lim && lim.images) { sampler = s; $("auto").hidden = false; }
-  } catch (e) {}
-})();
-async function findFaces(canvas, n) {
-  const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
-  const data = await sampler.json(
-    `The image shows ${n === 1 ? "one cartoon character" : n + " cartoon characters"}. For each character locate the mouth and both eyes. ` +
-    `Reply with only JSON of this shape: {"characters":[{"gender":"woman","mouth":{"x":0.5,"y":0.6,"w":0.1,"h":0.03},"eyes":[{"x":0.4,"y":0.4,"w":0.06,"h":0.05},{"x":0.6,"y":0.4,"w":0.06,"h":0.05}]}]}. ` +
-    `gender is "woman" or "man". x and w are fractions of the image width, y and h fractions of the image height, measured from the top-left corner. ` +
-    `x,y is the centre of the feature; the mouth's w is the distance between the mouth corners. List characters from left to right.`,
-    {images: [blob]});
-  const list = Array.isArray(data) ? data : data && data.characters;
-  if (!Array.isArray(list) || !list.length) throw {code: "invalid_json"};
-  return list;
-}
-function applyFace(who, c) {
-  const a = S.av[who], num = v => Math.min(1, Math.max(0, Number(v)));
-  if (!c || !c.mouth || !isFinite(Number(c.mouth.x)) || !isFinite(Number(c.mouth.y)) || !(Number(c.mouth.w) > 0)) return false;
-  const w = Math.max(8, num(c.mouth.w) * a.W), h = Math.min(0.6 * w, Math.max(0.25 * w, num(c.mouth.h || 0) * a.H));
-  a.eyes = (Array.isArray(c.eyes) ? c.eyes : []).filter(e => e && Number(e.w) > 0 && Number(e.h) > 0).slice(0, 2)
-    .map(e => ({x: num(e.x) * a.W, y: num(e.y) * a.H, w: num(e.w) * a.W, h: num(e.h) * a.H}));
-  setMouth(who, {x: num(c.mouth.x) * a.W, y: num(c.mouth.y) * a.H, w, h});
-  return true;
-}
-async function autoFind() {
-  if (!sampler) { say("Отметьте рот: нажмите «Отметить рот» и проведите по нему на сцене."); return; }
-  $("auto").disabled = true; say("Ищу рты и глаза на картинках…");
-  try {
-    let ok = true;
-    if (S.scene && S.mode === "duo") {
-      const list = await findFaces(S.av.w.src, 2);
-      const her = list.find(c => c.gender === "woman") || list[0], him = list.find(c => c !== her && c.gender === "man") || list.find(c => c !== her);
-      ok = applyFace("w", her) && applyFace("m", him);
-    } else for (const who of active()) ok = applyFace(who, (await findFaces(S.av[who].src, 1))[0]) && ok;
-    S.test = 0.01;
-    say(ok ? "Рты найдены. Если где-то неточно, поправьте кнопкой «Отметить рот»." : "Нашёл не всё. Отметьте рот вручную кнопкой «Отметить рот».");
-  } catch (e) {
-    say("Не получилось найти рты автоматически. Отметьте их вручную кнопкой «Отметить рот».");
-  }
-  $("auto").disabled = false;
-}
-$("auto").onclick = autoFind;
-$("imgBoth").onchange = async e => {
-  const files = [...e.target.files].slice(0, 2); if (!files.length) return;
-  try {
-    if (files.length === 1) {                                     // одна картинка, на ней оба
-      const c = toCanvas(await loadImage(files[0]));
-      setAvatar("w", c, {x: c.width * 0.3, y: c.height * 0.55, w: c.width * 0.07});
-      setAvatar("m", c, {x: c.width * 0.7, y: c.height * 0.55, w: c.width * 0.07});
-      S.scene = true; $("imgWname").textContent = $("imgMname").textContent = files[0].name;
-    } else {
-      setAvatar("w", toCanvas(await loadImage(files[0]))); setAvatar("m", toCanvas(await loadImage(files[1])));
-      S.scene = false; $("imgWname").textContent = files[0].name; $("imgMname").textContent = files[1].name;
-    }
-    autoFind();
-  } catch (err) { say("Не получилось открыть картинки. Подойдут PNG, JPG или WebP."); }
-  e.target.value = "";
-};
-$("swapAv").onclick = () => {
-  if (S.scene) { const m = S.av.w.mouth, ey = S.av.w.eyes; S.av.w.mouth = S.av.m.mouth; S.av.w.eyes = S.av.m.eyes; S.av.m.mouth = m; S.av.m.eyes = ey; }
-  else { const a = S.av.w; S.av.w = S.av.m; S.av.m = a; const t = $("imgWname").textContent; $("imgWname").textContent = $("imgMname").textContent; $("imgMname").textContent = t; }
-};
 $("markW").onclick = () => setMarking("w");
 $("markM").onclick = () => setMarking("m");
 $("testMouth").onclick = () => { if (!S.playing) S.test = 0.01; };
@@ -728,9 +612,8 @@ for (const [id, who] of [["imgW", "w"], ["imgM", "m"]]) $(id).onchange = async e
   const f = e.target.files[0]; if (!f) return;
   try {
     setAvatar(who, toCanvas(await loadImage(f)));
-    if (S.scene) { S.scene = false; const o = who === "w" ? "m" : "w"; setAvatar(o, demoFace(o === "w"), {x: 450, y: 590, w: 150, h: 60}, DEMO_EYES); $(o === "w" ? "imgWname" : "imgMname").textContent = "Сейчас стоит пример"; }
     $(id + "name").textContent = f.name;
-    if (sampler) autoFind(); else if (S.marking !== who) setMarking(who);
+    if (S.marking !== who) setMarking(who);
   } catch (err) { say("Не получилось открыть картинку. Подойдут PNG, JPG или WebP."); }
 };
 $("bgImg").onchange = async e => { const f = e.target.files[0]; if (f) try { S.bg = await loadImage(f); } catch (err) { say("Не получилось открыть фон."); } };
@@ -756,8 +639,8 @@ $("flip").onclick = () => {
 };
 $("swap").onclick = () => { for (const tr of S.turns) tr[2] = tr[2] === "w" ? "m" : "w"; rebuildTracks(); };
 
-setAvatar("w", demoFace(true), {x: 450, y: 590, w: 150, h: 60}, DEMO_EYES);
-setAvatar("m", demoFace(false), {x: 450, y: 590, w: 150, h: 60}, DEMO_EYES);
+setAvatar("w", demoFace(true), {x: 450, y: 590, w: 150, h: 60});
+setAvatar("m", demoFace(false), {x: 450, y: 590, w: 150, h: 60});
 S.test = 0.01;
 requestAnimationFrame(loop);
 </script>
