@@ -120,7 +120,7 @@ def build(args):
     final = OUT / f"{args.block}.mp4"
     af = audio.loudnorm_filter(mix)
     if args.burn_subs:
-        style = "FontName=Inter,FontSize=10,PrimaryColour=&H00FFFFFF,OutlineColour=&HC0060302,BorderStyle=1,Outline=1,Shadow=0,MarginV=13,WrapStyle=2"
+        style = "FontName=Inter,FontSize=10,PrimaryColour=&H00FFFFFF,OutlineColour=&HC0060302,BorderStyle=1,Outline=1,Shadow=0,MarginV=21,WrapStyle=2"
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", video, "-i", mix, "-vf", f"subtitles={srt}:force_style='{style}'",
              "-c:v", "libx264", "-preset", "slow", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
              "-af", af, "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", final])
