@@ -1,0 +1,26 @@
+{
+ "title": "E V O L U T I O N — German Armour 1917–Today",
+ "note": "Working outline. Vehicle names are checked against public/vehicles_54.json when that file is available; post-1945 vehicles are added here because the film runs to the present day.",
+ "blocks": [
+  {"n": 1,  "id": "b01_prologue",       "title": "PROLOGUE: THE STEEL QUESTION",   "years": "1916–1917", "vehicles": []},
+  {"n": 2,  "id": "b02_first_boxes",    "title": "THE FIRST BOXES",                "years": "1917–1918", "vehicles": ["A7V", "K-Wagen", "LK II"]},
+  {"n": 3,  "id": "b03_secret_tractors","title": "TRACTORS THAT WERE NOT TRACTORS","years": "1925–1935", "vehicles": ["Leichttraktor", "Grosstraktor", "Neubaufahrzeug"]},
+  {"n": 4,  "id": "b04_training_tanks", "title": "TRAINING TANKS GO TO WAR",       "years": "1934–1941", "vehicles": ["Panzer I", "Panzer II", "Panzer 35(t)", "Panzer 38(t)"]},
+  {"n": 5,  "id": "b05_three_man_turret","title": "THE THREE-MAN TURRET",          "years": "1937–1943", "vehicles": ["Panzer III", "Panzer IV"]},
+  {"n": 6,  "id": "b06_no_turret",      "title": "A GUN WITHOUT A TURRET",         "years": "1940–1945", "vehicles": ["StuG III", "Marder III", "Hetzer"]},
+  {"n": 7,  "id": "b07_t34_shock",      "title": "THE T-34 SHOCK",                 "years": "1941–1943", "vehicles": ["VK 30.02 (DB)", "VK 30.02 (M)", "Panther"]},
+  {"n": 8,  "id": "b08_tiger_duel",     "title": "PORSCHE | HENSCHEL",             "years": "1941–1943", "vehicles": ["VK 45.01 (P)", "Tiger I", "Ferdinand"]},
+  {"n": 9,  "id": "b09_seventy_tonnes", "title": "SEVENTY TONNES",                 "years": "1944–1945", "vehicles": ["Tiger II", "Jagdpanther", "Jagdtiger"]},
+  {"n": 10, "id": "b10_sturmtiger",     "title": "THE STREET BREAKERS",            "years": "1943–1945", "vehicles": ["Brummbär", "Sturmtiger"]},
+  {"n": 11, "id": "b11_paper_giants",   "title": "PAPER GIANTS",                   "years": "1942–1945", "vehicles": ["Maus", "E-100", "Landkreuzer P.1000 Ratte", "E-50 / E-75"]},
+  {"n": 12, "id": "b12_zero_hour",      "title": "ZERO HOUR",                      "years": "1945–1956", "vehicles": ["M47 Patton (Bundeswehr)", "M48 Patton (Bundeswehr)", "T-54 (NVA)"]},
+  {"n": 13, "id": "b13_hs30",           "title": "THE HS 30 AFFAIR",               "years": "1956–1966", "vehicles": ["Schützenpanzer Lang HS.30", "Kanonenjagdpanzer", "Raketenjagdpanzer"]},
+  {"n": 14, "id": "b14_leopard1",       "title": "LEOPARD: SPEED IS ARMOUR",       "years": "1956–1965", "vehicles": ["Europanzer prototypes", "Leopard 1"]},
+  {"n": 15, "id": "b15_mbt70",          "title": "THE TANK THAT KNELT",            "years": "1963–1970", "vehicles": ["Kampfpanzer 70 (MBT-70)", "VT 1-2 twin-gun testbed"]},
+  {"n": 16, "id": "b16_marder_gepard",  "title": "INFANTRY AND SKY",               "years": "1971–1976", "vehicles": ["Marder 1", "Flakpanzer Gepard", "Spähpanzer Luchs"]},
+  {"n": 17, "id": "b17_leopard2",       "title": "LEOPARD 2",                      "years": "1979–1995", "vehicles": ["Leopard 2A4", "Leopard 2A5"]},
+  {"n": 18, "id": "b18_small_and_wheeled","title": "SMALL, WHEELED, LONG-RANGE",   "years": "1989–2011", "vehicles": ["Wiesel", "Panzerhaubitze 2000", "GTK Boxer"]},
+  {"n": 19, "id": "b19_puma",           "title": "PUMA AND THE DIGITAL HULL",      "years": "2010–2024", "vehicles": ["Schützenpanzer Puma", "Leopard 2A7", "Leopard 2A8"]},
+  {"n": 20, "id": "b20_tomorrow",       "title": "FINALE: THE NEXT CAT",           "years": "2022–TODAY","vehicles": ["KF51 Panther", "Lynx KF41", "MGCS"]}
+ ]
+}

@@ -1,0 +1,64 @@
+{
+  "block": "b10_sturmtiger",
+  "hud": "10 / 20 · THE STREET BREAKERS",
+  "scenes": [
+    {"id": "s01_title", "type": "title", "beat": "", "kicker": "BLOCK 10 / 20", "main": "STREET BREAKERS", "sub": "STURMPANZER IV · STURMTIGER", "left": "1943", "right": "1945",
+     "vo": "Сталинград, осень сорок второго года. Немецкие танки созданы для манёвра в чистом поле, а воевать приходится за каждый подъезд.",
+     "sfx": [{"name": "whoosh", "at": 0.2, "gain": 0.5}]},
+
+    {"id": "s02_threat", "type": "title", "beat": "THREAT", "kicker": "01 / 04", "main": "THREAT", "sub": "A CITY THAT SWALLOWS TANKS",
+     "vo": "Кирпичный дом выдерживает десятки попаданий танковой пушки. Пехота просит одного: орудие, которое сносит здание одним выстрелом.",
+     "sfx": [{"name": "metal", "at": 0.3, "gain": 0.35}]},
+
+    {"id": "s03_split", "type": "split", "beat": "PROBLEM",
+     "left":  {"big": "150", "label": "BRUMMBÄR", "sub": "15 CM STUH 43 · 1943", "image": "public/images/brummbar.jpg"},
+     "right": {"big": "380", "label": "STURMTIGER", "sub": "38 CM RW 61 · 1944", "image": "public/images/hero_exterior.jpg"},
+     "vo": "Первый ответ — «Бруммбер»: стопятидесятимиллиметровая гаубица на шасси «четвёрки». Он хорош, но против заводских цехов и бетонных подвалов этого калибра всё ещё мало.",
+     "sfx": [{"name": "whoosh", "at": 0.15, "gain": 0.4}]},
+
+    {"id": "s04_engineer", "type": "title", "beat": "ENGINEER", "kicker": "02 / 04", "main": "ENGINEER", "sub": "RHEINMETALL-BORSIG · ALKETT, BERLIN",
+     "vo": "И тут инженеры вспоминают о флоте. У фирмы «Рейнметалл-Борзиг» есть готовый реактивный бомбомёт калибра триста восемьдесят миллиметров. Его делали для моряков — топить подводные лодки.",
+     "sfx": [{"name": "metal", "at": 0.3, "gain": 0.35}]},
+
+    {"id": "s05_exterior", "type": "hero", "beat": "ENGINEER", "image": "public/images/hero_exterior.jpg", "caption": "STURMTIGER · TIGER I CHASSIS · FIXED CASEMATE",
+     "callouts": [
+       {"x": 0.30, "y": 0.40, "label": "MORTAR", "value": "38 cm RW 61"},
+       {"x": 0.42, "y": 0.52, "label": "FRONT PLATE", "value": "150 mm / 47°"},
+       {"x": 0.72, "y": 0.36, "label": "LOADING CRANE", "value": "REAR DECK"},
+       {"x": 0.66, "y": 0.72, "label": "CHASSIS", "value": "TIGER I"}],
+     "fallback": {"type": "specs", "title": "STURMTIGER", "sub": "38 CM RW 61 AUF STURMMÖRSER TIGER · 1944",
+       "rows": [["CHASSIS", "TIGER I"], ["FRONT PLATE", "150 mm"], ["ENGINE", "700 hp"], ["CREW", "5"], ["CONVERSION", "ALKETT"]]},
+     "vo": "Морское оружие ставят на шасси «Тигра». Вместо башни — неподвижная рубка с лобовой плитой в сто пятьдесят миллиметров. Переделкой занимается берлинский завод «Алкетт».",
+     "sfx": [{"name": "engine", "at": 0.5, "gain": 0.35}]},
+
+    {"id": "s06_blunder", "type": "title", "beat": "BLUNDER", "kicker": "03 / 04", "main": "BLUNDER", "sub": "A DEPTH-CHARGE LAUNCHER ON TRACKS",
+     "vo": "Курьёз в том, что это вообще не пушка. Снаряд — ракета весом почти триста пятьдесят килограммов. При выстреле пороховые газы некуда девать. Если пустить их назад, в рубку, погибнет собственный экипаж.",
+     "sfx": [{"name": "metal", "at": 0.3, "gain": 0.35}]},
+
+    {"id": "s07_gas", "type": "diagram", "kind": "gas_vent", "beat": "SOLUTION", "vents": 31, "fire_at": 3.2,
+     "vo": "Решение спрятано в самом стволе. Между внутренней трубой и кожухом просверлены каналы. Газы уходят по ним вперёд и вырываются из кольца отверстий вокруг дульного среза. Тридцать одно отверстие — и в боевом отделении можно дышать.",
+     "sfx": [{"name": "rocket", "at": 3.2, "gain": 0.8}, {"name": "rocket", "at": 10.7, "gain": 0.6}]},
+
+    {"id": "s08_armour", "type": "diagram", "kind": "ricochet", "beat": "SOLUTION", "thickness_mm": 150, "angle_deg": 47, "hit_at": 5.4,
+     "vo": "Лоб рубки — сто пятьдесят миллиметров под углом сорок семь градусов. Для снаряда, летящего горизонтально, это уже двести двадцать миллиметров стали. В уличном бою, в упор, — именно то, что нужно.",
+     "sfx": [{"name": "shot", "at": 4.75, "gain": 0.6}, {"name": "ricochet", "at": 5.4, "gain": 0.7}, {"name": "shot", "at": 9.75, "gain": 0.45}, {"name": "ricochet", "at": 10.4, "gain": 0.55}]},
+
+    {"id": "s09_ammo", "type": "hero", "beat": "NEW FLAW", "image": "public/images/hero_cutaway.jpg", "caption": "FIGHTING COMPARTMENT · CUTAWAY",
+     "callouts": [
+       {"x": 0.36, "y": 0.44, "label": "BREECH", "value": "LOADING TRAY"},
+       {"x": 0.52, "y": 0.50, "label": "AMMUNITION", "value": "14 ROUNDS"},
+       {"x": 0.70, "y": 0.34, "label": "CRANE", "value": "345 kg SHELL"}],
+     "fallback": {"type": "specs", "title": "38 CM RW 61", "sub": "ROCKET-ASSISTED MORTAR · AMMUNITION",
+       "rows": [["CALIBRE", "380 mm"], ["SHELL MASS", "345 kg"], ["ROUNDS CARRIED", "14"], ["MAX RANGE", "5,650 m"], ["LOADING", "CRANE + TRAY"]]},
+     "vo": "Внутри — всего четырнадцать снарядов. Каждый поднимают краном, установленным на корме, а в ствол досылают всем экипажем, по роликовому лотку.",
+     "sfx": [{"name": "metal", "at": 1.2, "gain": 0.4}]},
+
+    {"id": "s10_flaw", "type": "title", "beat": "NEW FLAW", "kicker": "04 / 04", "main": "NEW FLAW", "sub": "65 TONNES · 14 ROUNDS · 18 BUILT",
+     "vo": "Но за силу приходится платить. Шестьдесят пять тонн на шасси, которое и без того ломалось. Перезарядка — долгие минуты. А построили их всего восемнадцать: слишком поздно и слишком мало, чтобы что-то изменить.",
+     "sfx": [{"name": "metal", "at": 0.3, "gain": 0.35}]},
+
+    {"id": "s11_mass", "type": "diagram", "kind": "mass_growth", "beat": "NEW FLAW", "highlight": "Sturmtiger",
+     "vo": "От тридцати тонн первого «А-семь-фау» до шестидесяти пяти — меньше чем за тридцать лет. И это ещё не предел: дальше конструкторов ждут бумажные гиганты.",
+     "sfx": [{"name": "engine", "at": 0.6, "gain": 0.4}]}
+  ]
+}

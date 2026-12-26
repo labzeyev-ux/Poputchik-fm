@@ -1,0 +1,9 @@
+[
+ {"name":"A7V","year":1917,"mass_t":30,"designer":"Joseph Vollmer"},
+ {"name":"Panzer I","year":1934,"mass_t":5.4,"designer":"Krupp"},
+ {"name":"Panzer IV","year":1939,"mass_t":20,"designer":"Krupp"},
+ {"name":"Tiger I","year":1942,"mass_t":57,"designer":"Henschel / Erwin Aders"},
+ {"name":"Panther","year":1943,"mass_t":44.8,"designer":"MAN"},
+ {"name":"Sturmtiger","year":1944,"mass_t":65,"designer":"Alkett / Rheinmetall-Borsig"},
+ {"name":"Tiger II","year":1944.6,"mass_t":69.8,"designer":"Henschel"}
+]

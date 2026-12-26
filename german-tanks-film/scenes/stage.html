@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>stage</title>
+<style>
+  html, body { margin: 0; background: #020306; }
+  body { width: 1920px; height: 1080px; overflow: hidden; font-family: "Inter", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+  #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #020306; }
+  /* obsidian studio: faint key-light glow + mirror floor band */
+  #glow { position: absolute; inset: 0; background:
+      radial-gradient(1100px 520px at 50% 40%, rgba(120,140,170,.085), transparent 70%),
+      linear-gradient(to bottom, transparent 0 71%, rgba(255,255,255,.035) 71.1%, rgba(255,255,255,.012) 80%, transparent 100%); }
+  #horizon { position: absolute; left: 0; right: 0; top: 71%; height: 1px; background: linear-gradient(to right, transparent, rgba(255,255,255,.16) 30%, rgba(255,255,255,.16) 70%, transparent); }
+  #scene, #scene > .layer { position: absolute; inset: 0; }
+  #vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0,0,0,.55) 100%); }
+  #fade { position: absolute; inset: 0; background: #020306; opacity: 1; }
+  .hud { position: absolute; font-size: 15px; font-weight: 300; letter-spacing: .32em; color: rgba(255,255,255,.55); white-space: nowrap; }
+  #hudTL { left: 64px; top: 48px; } #hudTR { right: 64px; top: 48px; color: #e0352b; }
+  #hudBR { right: 64px; bottom: 44px; font-variant-numeric: tabular-nums; } #hudBL { left: 64px; bottom: 44px; }
+
+  .thin { font-weight: 100; } .light { font-weight: 300; }
+  .spaced { letter-spacing: .5em; margin-right: -.5em; white-space: nowrap; }
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .hair { position: absolute; background: rgba(255,255,255,.75); }
+  .mirror { transform: scaleY(-1); opacity: .16; -webkit-mask-image: linear-gradient(to top, #000, transparent 75%); mask-image: linear-gradient(to top, #000, transparent 75%); }
+  .red { color: #e0352b; }
+
+  .pane { position: absolute; top: 0; bottom: 0; overflow: hidden; }
+  .pane img, .heroimg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .plate { position: absolute; padding: 10px 16px; border-radius: 2px; white-space: nowrap; }
+  .plate .k { font-size: 14px; font-weight: 400; letter-spacing: .3em; color: rgba(255,255,255,.72); }
+  .plate .v { font-size: 30px; font-weight: 200; letter-spacing: .06em; margin-top: 4px; }
+  svg { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; }
+  svg text { font-family: "Inter", sans-serif; fill: #fff; }
+  .row { position: absolute; left: 0; right: 0; height: 74px; border-bottom: 1px solid rgba(255,255,255,.14); }
+  .row .k { position: absolute; left: 0; bottom: 18px; font-size: 17px; letter-spacing: .34em; font-weight: 300; color: rgba(255,255,255,.6); }
+  .row .v { position: absolute; right: 0; bottom: 10px; font-size: 44px; font-weight: 100; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div><div id="horizon"></div>
+  <div id="scene"></div>
+  <div id="vignette"></div>
+  <div class="hud" id="hudTL"></div><div class="hud" id="hudTR"></div>
+  <div class="hud" id="hudBL"></div><div class="hud" id="hudBR"></div>
+  <div id="fade"></div>
+</div>
+<script src="stage.js"></script>
+<script src="diagrams.js"></script>
+</body>
+</html>
